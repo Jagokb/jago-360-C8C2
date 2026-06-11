@@ -10,30 +10,30 @@ const basePath = "/philosophy-of-meaning";
 const clipPath = "Digital Journal Clips";
 
 const journalClips: JournalMedia[] = [
-  { file: "Church.mov", alt: "Church memory from the digital journal" },
-  { file: "Claires Birthday.mov", alt: "Claire's birthday memory from the digital journal" },
-  { file: "Forest Pan.mov", alt: "Forest panorama from the digital journal" },
-  { file: "Forest Sun shine.mov", alt: "Sunlight in the forest from the digital journal" },
-  { file: "Forest Sun.mov", alt: "Forest sun from the digital journal" },
-  { file: "Forest Sunset Tree.mov", alt: "Forest sunset tree from the digital journal" },
-  { file: "Forest dogs.mov", alt: "Dogs in the forest from the digital journal" },
-  { file: "Forest pan lampa.mov", alt: "Forest pan with lamppost from the digital journal" },
-  { file: "Forest planes.mov", alt: "Planes over the forest from the digital journal" },
-  { file: "Forest sunset.mov", alt: "Forest sunset from the digital journal" },
-  { file: "Forest walking.mov", alt: "Walking through the forest from the digital journal" },
-  { file: "IMG_1426.mov", alt: "Personal journal clip 1426" },
+  { file: "Church.mp4", alt: "Church memory from the digital journal" },
+  { file: "Claires Birthday.mp4", alt: "Claire's birthday memory from the digital journal" },
+  { file: "Forest Pan.mp4", alt: "Forest panorama from the digital journal" },
+  { file: "Forest Sun shine.mp4", alt: "Sunlight in the forest from the digital journal" },
+  { file: "Forest Sun.mp4", alt: "Forest sun from the digital journal" },
+  { file: "Forest Sunset Tree.mp4", alt: "Forest sunset tree from the digital journal" },
+  { file: "Forest dogs.mp4", alt: "Dogs in the forest from the digital journal" },
+  { file: "Forest pan lampa.mp4", alt: "Forest pan with lamppost from the digital journal" },
+  { file: "Forest planes.mp4", alt: "Planes over the forest from the digital journal" },
+  { file: "Forest sunset.mp4", alt: "Forest sunset from the digital journal" },
+  { file: "Forest walking.mp4", alt: "Walking through the forest from the digital journal" },
+  { file: "IMG_1426.mp4", alt: "Personal journal clip 1426" },
   { file: "IMG_9136.png", alt: "Still image from the digital journal" },
-  { file: "IMG_9595.mov", alt: "Personal journal clip 9595" },
+  { file: "IMG_9595.mp4", alt: "Personal journal clip 9595" },
   { file: "IMG_9670.png", alt: "Still image from the digital journal" },
-  { file: "Jago & Vic.mov", alt: "Jago and Vic from the digital journal" },
-  { file: "Jago Young.mov", alt: "Young Jago from the digital journal" },
-  { file: "Loyle carner.mov", alt: "Loyle Carner memory from the digital journal" },
-  { file: "New Years.mov", alt: "New Year's memory from the digital journal" },
-  { file: "Power Cut.mov", alt: "Power cut memory from the digital journal" },
-  { file: "Ski Lift.mov", alt: "Ski lift memory from the digital journal" },
-  { file: "Sunrise.mov", alt: "Sunrise from the digital journal" },
-  { file: "Trees.mov", alt: "Trees from the digital journal" },
-  { file: "Tulsi.mov", alt: "Tulsi from the digital journal" },
+  { file: "Jago & Vic.mp4", alt: "Jago and Vic from the digital journal" },
+  { file: "Jago Young.mp4", alt: "Young Jago from the digital journal" },
+  { file: "Loyle carner.mp4", alt: "Loyle Carner memory from the digital journal" },
+  { file: "New Years.mp4", alt: "New Year's memory from the digital journal" },
+  { file: "Power Cut.mp4", alt: "Power cut memory from the digital journal" },
+  { file: "Ski Lift.mp4", alt: "Ski lift memory from the digital journal" },
+  { file: "Sunrise.mp4", alt: "Sunrise from the digital journal" },
+  { file: "Trees.mp4", alt: "Trees from the digital journal" },
+  { file: "Tulsi.mp4", alt: "Tulsi from the digital journal" },
   { file: "ssstik.io_1777658998005.mp4", alt: "Digital journal video clip" },
   { file: "ssstik.io_1777659043004.mp4", alt: "Digital journal video clip" },
 ];
@@ -88,7 +88,7 @@ function JournalMediaTile({ clip, onFocusVideo }: { clip: JournalMedia; onFocusV
 export function PhilosophyOfMeaningPage() {
   const [focusedVideo, setFocusedVideo] = useState<JournalMedia | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const heroVideo: JournalMedia = { file: "Digital Journal.mov", alt: "Digital Journal hero video" };
+  const heroVideo: JournalMedia = { file: "Digital Journal.mp4", alt: "Digital Journal hero video" };
 
   const closeFocus = () => {
     setFocusedVideo(null);
@@ -126,7 +126,7 @@ export function PhilosophyOfMeaningPage() {
 
       <section className="philosophy-hero" aria-label="Digital Journal hero video">
         <button className="philosophy-hero__button" type="button" onClick={() => setFocusedVideo(heroVideo)} aria-label="Focus Digital Journal video">
-          <JournalVideo src={assetPath("Digital Journal.mov")} className="philosophy-hero__video" label={heroVideo.alt} />
+          <JournalVideo src={assetPath("Digital Journal.mp4")} className="philosophy-hero__video" label={heroVideo.alt} />
         </button>
       </section>
 
@@ -144,7 +144,7 @@ export function PhilosophyOfMeaningPage() {
         <div className="research-focus philosophy-focus" role="dialog" aria-modal="true" aria-label={focusedVideo.alt} onClick={closeFocus}>
           <div className="research-focus__media" onClick={(event) => event.stopPropagation()}>
             <JournalVideo
-              src={focusedVideo.file === "Digital Journal.mov" ? assetPath(focusedVideo.file) : assetPath(clipPath, focusedVideo.file)}
+              src={focusedVideo.file === "Digital Journal.mp4" ? assetPath(focusedVideo.file) : assetPath(clipPath, focusedVideo.file)}
               soundEnabled={soundEnabled}
               label={focusedVideo.alt}
             />
